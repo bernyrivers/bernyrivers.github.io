@@ -1,156 +1,100 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prata&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>zero the hero</title>
-    <meta name="description" 
-    content="a hero block with a background video that plays in cocntinuous lopp and includes and tinted overlay.">
 
-                                 <!-- berny rios 82406-->
+    <title>Hero Block with Video</title>
 
+    <meta name="description"
+     content="A hero block with a background video that plays in a continuous loop and includes a tinted overlay.">
+    <link rel="preload" href="assets/videos/hero-still.jpg" as="image">
+
+    <!-- Tailwind CSS v4 browser build -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
     <style type="text/tailwindcss">
-        body { @apply font-['Merriweather'];
-             }
-
-            @keyframes bg-change {
-            0% {background-color: rgb(3, 3, 3);
-            }
-            100% {background-color: gray;
-            }
+        header {
+            @apply relative flex min-h-[60vh] flex-col justify-center
+                   px-8 py-12 text-center
+                   md:min-h-[80vh] lg:px-60
+                   bg-cover bg-center;
             
-               
-            }
-            @keyframes slide-top {
+            
+        }
+
+        header h1 {
+            @apply mb-6 text-7xl font-bold tracking-tight text-white
+                   md:text-8xl;
+        }
+
+        header h2 {
+            @apply text-4xl text-white md:text-5xl;
+        }
+
+        .slide-in-top {
+            animation: slide-in-top 1s
+                cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        }
+
+        .slide-in-left {
+            animation: slide-in-left 0.5s
+                cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+        }
+
+        @keyframes slide-in-top {
             0% {
-                transform: translateY(0);
-                        transform: translateY(0);
+                transform: translateY(-100px);
+                opacity: 0;
             }
             100% {
-                transform: translateY(-100px);
-                        transform: translateY(-100px);
-                    }
-        }
-            @keyframes slide-top {
-            0% {
                 transform: translateY(0);
-                        transform: translateY(0);
-            }
-            100% {
-                transform: translateY(-100px);
-                        transform: translateY(-100px);
-                }
-
-
-            }
-           @keyframes slide-in-top{0%{transform:translateY(-1000px);
-            transform:translateY(-1000px);
-            opacity:0}100%{transform:translateY(0);
-                transform:translateY(0);
-                opacity:1
+                opacity: 1;
             }
         }
-          @keyframes slide-in-left {
+
+        @keyframes slide-in-left {
             0% {
-                transform: translateX(-1000px);
+                transform: translateX(-100px);
                 opacity: 0;
             }
             100% {
                 transform: translateX(0);
                 opacity: 1;
             }
-
-            100% {
-                -webkit-transform: translateX(0);
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }  
-           .change-background-color {
-            animation: bg-change 4s ease-in forwards;
-           }
-            .slide-in-top {
-            animation: slide-in-top 1s ease-out forwards;
         }
 
+        /* Respect reduced-motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .slide-in-top,
             .slide-in-left {
-            animation: slide-in-left 1s ease-out forwards;
+                animation: none;
+            }
         }
-           
-
-        
-
-        header {
-        @apply relative
-        isolate min-h-[100vh] md:min-h-[100vh]
-      
-        md:bg-top
-        flex flex-col justify-center
-        px-8 lg:px-60 py-12
-        text-center overflow-hidden;
-
-        background-color: rgb(0, 0, 0);
-        
-    }
-        header::before {
-
-        @apply absolute inset-0 bg-black/40 z-0
-            pointer-events-none;
-    }
-        header h1 {
-            @apply text-7xl md:text-8xl
-            text-black font-bold
-            tracking-tight mb-6;
-        }
-        header h1,
-        header h2 {
-            @apply relative z-10;
-            @apply text-shadow-lg/30;
-        }    
-        header::before {
-        content: "";
-        @apply absolute inset-0 bg-black/40 z-0
-            pointer-events-none;
-        }
-        header video {
-    @apply absolute inset-0
-           w-full h-full
-           object-cover object-center;
-
-        }
-        header h2 {
-            @apply text-4xl md:text-5xl
-            text-white;
-        }
-
     </style>
-
 </head>
 
-
 <body>
-    <header class="change-background-color">
-        <h1 class="slide-in-top">Berny Rivers</h1>
-        <h2 class="slide-in-left">Creative Web Developer</h2>
-         <video
+    <!-- Hero block -->
+    <header>
+    <video
         autoplay
         muted
         loop
         playsinline
-        poster="assets/castleireland.jpg">
+        poster="assets/videos/hero-still.jpg">
 
         <source
-            src="assets/videos/hands.mp4"
+            src="assets/videos/hero-video.mp4"
             type="video/mp4">
     </video>
 
-    </header>
-    <!-- /hero block -->
+    <h1>Education for Life</h1>
 
+    <h2>A brighter career and future</h2>
+
+</header>
+    <!-- /Hero block -->
 </body>
 </html>
