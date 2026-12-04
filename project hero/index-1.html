@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mary Smith | Portfolio | Sample Hero Block Layout 1</title>
+    <meta name="description" content="Gallery of hero block layouts.">
+
+
+    <!-- Preload the hero image so it appears as soon as possible -->
+    <link rel="preload" as="image" href="assets/img/duotone.jpg">
+
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+    <style type="text/tailwindcss">
+
+        /* Paste CSS styles here */
+
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-min-height {
+            min-height: 100vh;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            background-image: url("assets/img/music.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 48rem;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h2 {
+            font-size: 1.25rem;
+            line-height: 1.5;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            font-weight: 600;
+            border-width: 2px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .hero-button-secondary {
+            background-color: transparent;
+            border-style: solid;
+        }
+
+        @media (min-width: 768px) {
+            .hero-content h1 {
+                font-size: 4.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+    </style>
+
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet">
+
+
+
+</head>
+
+
+
+<body>
+
+
+    <!-- PASTE the hero block HTML under here -->
+
+    <!-- Hero -->
+    <header class="hero hero-min-height">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-overlay bg-black opacity-40" aria-hidden="true"></div>
+        <div class="hero-content">
+            <h1 class="font-bold text-white tracking-[-0.050em]">Pura vida Headphones</h1>
+            <h2 class="text-white tracking-[-0.025em]">Listening the future.</h2>
+            <div class="hero-buttons">
+                <a href="#" class="hero-button rounded-lg bg-white text-slate-900 hover:bg-slate-200">Order now</a>
+                <a href="#" class="hero-button hero-button-secondary rounded-lg border-white text-white hover:border-slate-200 hover:text-slate-200">Learn more</a>
+            </div>
+        </div>
+    </header>
+
+
+
+
+    <!-- =============== Do not remove anything below this line ================= -->
+    <main>
+      
+        <section class="w-full px-6 py-12 md:px-12 md:py-12 text-center">
+            <p class="text-xl">Hero Block 1 | 
+            <a href="index-2.html" class="text-blue-800 underline underline-offset-6">Hero Block 2</a> | 
+            <a href="index-3.html" class="text-blue-800 underline underline-offset-6">Hero Block 3</a> | 
+            <a href="index-4.html" class="text-blue-800 underline underline-offset-6">Hero Block 4</a> | 
+            <a href="index-5.html" class="text-blue-800 underline underline-offset-6">Hero Block 5</a></p>
+        </section>
+
+
+    </main>
+
+
+
+</body>
+</html>

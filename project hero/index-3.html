@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>berny | Portfolio | Sample Hero Block Layout 3</title>
+    <meta name="description" content="Gallery of hero block layouts.">
+
+    <!-- Preload the hero image so it appears as soon as possible -->
+    <link rel="preload" as="image" href="https://lunevedy.com/v2/assets/img/1200x900.jpg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+
+        /* Paste CSS styles here */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-min-height {
+            min-height: 100vh;
+        }
+
+        .hero-split-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            padding: 4rem 1.5rem;
+            text-align: left;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .hero-content h1 {
+            font-family: "Prata", serif;
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h2 {
+            font-family: "Prata", serif;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid transparent;
+            font-weight: 600;
+            text-decoration: none;
+            transition:
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .hero-button-secondary {
+            background-color: transparent;
+            border-color: black;
+        }
+
+        .hero-button-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .hero-icon-nudge-right {
+            transition: transform 0.2s ease;
+        }
+
+        .hero-button:hover .hero-icon-nudge-right {
+            transform: translateX(4px);
+        }
+
+        .hero-split-media {
+            width: 100%;
+        }
+
+        .hero-split-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        @media (min-width: 768px) {
+            .hero-split-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            }
+
+            .hero-split-reverse .hero-content {
+                order: 2;
+            }
+
+            .hero-split-reverse .hero-split-media {
+                order: 1;
+            }
+
+            .hero-content {
+                padding: 4rem 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-split-fill .hero-split-media {
+                align-self: stretch;
+                position: relative;
+            }
+
+            .hero-split-fill .hero-split-image {
+                position: absolute;
+                inset: 0;
+                height: 100%;
+            }
+        }
+
+    </style>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prata&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- PASTE the hero block HTML under here -->
+
+    <!-- Hero (split) -->
+    <header class="hero hero-split-reverse hero-split-fill hero-min-height bg-yellow-200">
+        <div class="hero-split-grid">
+
+            <div class="hero-content">
+                <p class="hero-badge rounded-full bg-black text-white">
+                    10% off all week
+                </p>
+
+                <h1 class="font-serif font-bold text-stone-950 tracking-[0.005em]">
+                    Get a drink!!!
+                </h1>
+
+                <h2 class="font-serif font-bold italic text-gray-600 tracking-[0.025em]">
+                    Pint in the morning, for breakfast. Pint is forever!
+                </h2>
+
+                <div class="hero-buttons">
+                    <a href="#" class="hero-button rounded-lg bg-black text-zinc-300 hover:bg-slate-800">
+                        Come and get your pint
+                        <svg
+                            class="hero-button-icon hero-icon-nudge-right"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                            />
+                        </svg>
+                    </a>
+
+                    <a href="#" class="hero-button hero-button-secondary rounded-lg border-black text-black hover:border-slate-800 hover:text-slate-800">
+                        The Pub
+                        <svg
+                            class="hero-button-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+                            />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-split-media">
+                <img
+                    class="hero-split-image"
+                    src="https://lunevedy.com/v2/assets/img/1200x900.jpg"
+                    alt="Placeholder image"
+                    width="1200"
+                    height="900"
+                    fetchpriority="high"
+                >
+            </div>
+
+        </div>
+    </header>
+
+    <!-- =============== Do not remove anything below this line ================= -->
+
+    <main>
+        <section class="w-full px-6 py-16 md:px-12 md:py-24 text-center">
+            <p class="text-xl">
+                <a href="index-1.html" class="text-blue-800 underline underline-offset-6">Hero Block 1</a> |
+                <a href="index-2.html" class="text-blue-800 underline underline-offset-6">Hero Block 2</a> |
+                Hero Block 3 |
+                <a href="index-4.html" class="text-blue-800 underline underline-offset-6">Hero Block 4</a> |
+                <a href="index-5.html" class="text-blue-800 underline underline-offset-6">Hero Block 5</a>
+            </p>
+        </section>
+    </main>
+
+</body>
+</html>
